@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Oak — Specialty Pour-Over Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Ember <span>&</span> Oak</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Visit</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">≡</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Small-batch · Pour-over · Since 2016</p>
+        <h1>Slow mornings, <em>dark</em> roasted.</h1>
+        <p class="lede">Ember & Oak is a one-room roastery and café pouring single-origin coffee by hand, one cup at a time. No syrups, no rush &mdash; just good beans, brewed with care.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-primary">View the menu</a>
+          <a href="#contact" class="btn btn-ghost">Find us</a>
+        </div>
+        <div class="hero-meta">
+          <div>Today's roast<span>Ethiopia Yirgacheffe</span></div>
+          <div>Open until<span>6:00 PM</span></div>
+          <div>Seats<span>24 + counter</span></div>
+        </div>
+      </div>
+
+      <div class="brew-dial" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="118" fill="none" stroke="#3a332c" stroke-width="1"/>
+          <!-- dripper -->
+          <path d="M110 90 L190 90 L165 150 L135 150 Z" fill="none" stroke="#c17f3e" stroke-width="2"/>
+          <path d="M135 150 L150 210" stroke="#c17f3e" stroke-width="2"/>
+          <path d="M165 150 L150 210" stroke="#c17f3e" stroke-width="2"/>
+          <ellipse cx="150" cy="212" rx="34" ry="8" fill="none" stroke="#7d7264" stroke-width="1.4"/>
+          <rect x="128" y="212" width="44" height="42" rx="2" fill="none" stroke="#7d7264" stroke-width="1.4"/>
+          <!-- steam -->
+          <path class="steam-line" d="M130 80 C124 70, 138 62, 132 52" />
+          <path class="steam-line" d="M150 80 C144 70, 158 62, 152 50" />
+          <path class="steam-line" d="M170 80 C164 70, 178 62, 172 52" />
+          <!-- ring ticks -->
+          <g stroke="#7d7264" stroke-width="1">
+            <line x1="150" y1="32" x2="150" y2="44"/>
+            <line x1="150" y1="256" x2="150" y2="268"/>
+            <line x1="32" y1="150" x2="44" y2="150"/>
+            <line x1="256" y1="150" x2="268" y2="150"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">On the bar</p>
+        <h2>This week's menu</h2>
+        <p>Brewed to order. Every ticket lists the origin, process, and roast level &mdash; the way we'd tell you at the counter.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" data-tab="filter" role="tab" aria-selected="true">Filter & Pour-Over</button>
+        <button class="menu-tab" data-tab="espresso" role="tab" aria-selected="false">Espresso</button>
+        <button class="menu-tab" data-tab="seasonal" role="tab" aria-selected="false">Seasonal</button>
+        <button class="menu-tab" data-tab="food" role="tab" aria-selected="false">From the oven</button>
+      </div>
+
+      <div class="menu-panel active" data-panel="filter">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Yirgacheffe V60</h3><span class="ticket-price">$6.50</span></div>
+          <p class="ticket-desc">Bergamot, white peach, black tea finish.</p>
+          <div class="ticket-spec"><span>Ethiopia</span><span>Washed</span><span><b>Light</b> roast</span><span>1,900m</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Huila Chemex</h3><span class="ticket-price">$6.50</span></div>
+          <p class="ticket-desc">Brown sugar, red apple, clean body.</p>
+          <div class="ticket-spec"><span>Colombia</span><span>Washed</span><span><b>Light</b> roast</span><span>1,700m</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Mandheling Kalita</h3><span class="ticket-price">$6.00</span></div>
+          <p class="ticket-desc">Cedar, dark cocoa, low acidity.</p>
+          <div class="ticket-spec"><span>Sumatra</span><span>Wet-hulled</span><span><b>Medium</b> roast</span><span>1,300m</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Cold Brew Concentrate</h3><span class="ticket-price">$5.50</span></div>
+          <p class="ticket-desc">18-hour steep, served over ice.</p>
+          <div class="ticket-spec"><span>House blend</span><span>Natural</span><span><b>Medium</b> roast</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="espresso">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Espresso</h3><span class="ticket-price">$3.50</span></div>
+          <p class="ticket-desc">Single or double, pulled to order.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Cortado</h3><span class="ticket-price">$4.50</span></div>
+          <p class="ticket-desc">Equal parts espresso and warm milk.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Oat Cappuccino</h3><span class="ticket-price">$5.00</span></div>
+          <p class="ticket-desc">Steamed oat milk, thick microfoam.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Iced Americano</h3><span class="ticket-price">$4.00</span></div>
+          <p class="ticket-desc">Double shot, cold water, big ice.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="seasonal">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Fig & Honey Latte</h3><span class="ticket-price">$5.75</span></div>
+          <p class="ticket-desc">House fig syrup, espresso, warm milk.</p>
+          <div class="ticket-spec"><span>Limited</span><span><b>Dark</b> roast base</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Spiced Oat Cascara</h3><span class="ticket-price">$5.25</span></div>
+          <p class="ticket-desc">Coffee cherry tea, cinnamon, oat milk.</p>
+          <div class="ticket-spec"><span>Caffeine-light</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="food">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Brown Butter Croissant</h3><span class="ticket-price">$4.25</span></div>
+          <p class="ticket-desc">Baked in-house, every morning at 7.</p>
+          <div class="ticket-spec"><span>Vegetarian</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Olive Oil Cake</h3><span class="ticket-price">$4.75</span></div>
+          <p class="ticket-desc">Orange zest, flaky salt.</p>
+          <div class="ticket-spec"><span>Vegetarian</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#c17f3e" stroke-width="1.6">
+          <circle cx="100" cy="70" r="34" stroke="#8a9a72"/>
+          <path d="M66 70a34 34 0 0 1 68 0" stroke="#c17f3e"/>
+          <path d="M60 130 Q100 90 140 130 L136 170 Q100 190 64 170 Z"/>
+          <path d="M136 140 Q160 140 160 118 Q160 100 140 102" />
+        </svg>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Our story</p>
+        <h2>Roasted a few feet from where you're sitting</h2>
+        <p>Ember & Oak started in a converted garage in 2016, when our founder Mara began roasting small batches for neighbors on weekends. Ten years on, we still roast in-house, twice a week, in quantities small enough that nothing sits on a shelf for long.</p>
+        <p>We buy direct from growers wherever we can, cup every new lot before it goes on the menu, and print the full story of each coffee &mdash; farm, process, altitude &mdash; right on the bag and the menu ticket.</p>
+        <div class="about-stats">
+          <div><div class="num">9</div><div class="lbl">Origin farms</div></div>
+          <div><div class="num">2×</div><div class="lbl">Roasted weekly</div></div>
+          <div><div class="num">10 yrs</div><div class="lbl">On this street</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Inside the café</p>
+        <h2>A look around</h2>
+        <p>Line studies from the roastery and the front room, drawn in-house instead of stock photography.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#8a9a72" stroke-width="1.3">
+            <rect x="20" y="20" width="260" height="260" fill="#221d18" stroke="none"/>
+            <circle cx="150" cy="150" r="70" />
+            <circle cx="150" cy="150" r="40" stroke="#c17f3e"/>
+            <path d="M150 80 L150 40 M220 150 L260 150 M150 220 L150 260 M80 150 L40 150" />
+          </svg>
+          <figcaption>Roasting drum, batch no. 214</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#c17f3e" stroke-width="1.3">
+            <rect width="300" height="300" fill="#241f19" stroke="none"/>
+            <path d="M100 100 L200 100 L185 220 L115 220 Z"/>
+            <path d="M115 220 Q150 235 185 220"/>
+          </svg>
+          <figcaption>V60 counter</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#8a9a72" stroke-width="1.3">
+            <rect width="300" height="300" fill="#221d18" stroke="none"/>
+            <path d="M60 150 h180 M90 120 h120 M100 90 h100"/>
+            <circle cx="150" cy="210" r="18" stroke="#c17f3e"/>
+          </svg>
+          <figcaption>Bean wall</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#c17f3e" stroke-width="1.3">
+            <rect width="300" height="300" fill="#241f19" stroke="none"/>
+            <rect x="90" y="60" width="120" height="170" rx="4"/>
+            <line x1="90" y1="100" x2="210" y2="100"/>
+            <path d="M120 140 h60 M120 160 h60 M120 180 h40" stroke="#8a9a72"/>
+          </svg>
+          <figcaption>Tasting notes wall</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#8a9a72" stroke-width="1.3">
+            <rect width="300" height="300" fill="#221d18" stroke="none"/>
+            <path d="M80 220 Q80 120 150 100 Q220 120 220 220 Z"/>
+            <path d="M100 220 h100" stroke="#c17f3e"/>
+          </svg>
+          <figcaption>Front window light</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 600 300" fill="none" stroke="#c17f3e" stroke-width="1.3">
+            <rect width="600" height="300" fill="#241f19" stroke="none"/>
+            <path d="M60 200 h480" stroke="#4a4038"/>
+            <path d="M100 200 v-60 h60 v60" />
+            <path d="M220 200 v-90 h60 v90" />
+            <path d="M340 200 v-40 h60 v40" />
+            <path d="M460 200 v-70 h60 v70" />
+          </svg>
+          <figcaption>Communal table & counter seating</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="container hours-wrap">
+      <div>
+        <p class="eyebrow">Open daily</p>
+        <h2 style="margin:14px 0 30px;">Opening hours</h2>
+        <div class="hours-list">
+          <div class="hours-row"><span class="day">Monday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row today"><span class="day">Friday</span><span class="time">7:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time">8:00 AM – 3:00 PM</span></div>
+        </div>
+        <p class="hours-note">Kitchen closes 30 minutes before the counter. Last pour-over order taken 20 minutes before close.</p>
+      </div>
+      <div class="hours-side">
+        <p class="eyebrow">Good to know</p>
+        <p style="margin-top:14px;">We roast every Tuesday and Friday morning &mdash; the café fills with the smell of it by 9am. Come early on those days for the freshest bags to take home.</p>
+        <div class="highlight">
+          <strong style="font-family:'Fraunces',serif; font-size:1.05rem;">Holiday hours</strong>
+          <p style="margin:8px 0 0; color:var(--text-dim); font-size:0.9rem;">We close early (2:00 PM) on public holidays. Check our socials the week of, just in case.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">Find us</p>
+        <h2 style="margin:14px 0 24px;">Come say hello</h2>
+        <dl>
+          <dt>Address</dt>
+          <dd>14 Fenwick Lane<br>Riverside District</dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+15551234567">+1 (555) 123-4567</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:hello@emberandoak.coffee">hello@emberandoak.coffee</a></dd>
+          <dt>Parking</dt>
+          <dd>Street parking + public lot on Fenwick & 3rd</dd>
+        </dl>
+
+        <form class="contact-form" onsubmit="return false;">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Question, catering request, or just say hi"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start; border:none; cursor:pointer;">Send message</button>
+        </form>
+      </div>
+
+      <div class="map-frame" aria-hidden="true">
+        <svg viewBox="0 0 400 340" fill="none">
+          <rect width="400" height="340" fill="#221d18"/>
+          <g stroke="#4a4038" stroke-width="1">
+            <line x1="0" y1="80" x2="400" y2="80"/>
+            <line x1="0" y1="180" x2="400" y2="180"/>
+            <line x1="0" y1="260" x2="400" y2="260"/>
+            <line x1="90" y1="0" x2="90" y2="340"/>
+            <line x1="250" y1="0" x2="250" y2="340"/>
+          </g>
+          <path d="M90 180 L250 180" stroke="#7d7264" stroke-width="2"/>
+          <path d="M90 0 L90 340" stroke="#7d7264" stroke-width="2"/>
+          <circle cx="90" cy="180" r="8" fill="#c17f3e"/>
+          <circle cx="90" cy="180" r="16" fill="none" stroke="#c17f3e" stroke-width="1.5"/>
+          <text x="106" y="176" fill="#efe6d8" font-family="JetBrains Mono, monospace" font-size="11">EMBER & OAK</text>
+          <text x="106" y="192" fill="#7d7264" font-family="JetBrains Mono, monospace" font-size="9">14 FENWICK LN</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Ember <span>&</span> Oak Coffee Roasters — Made with care, brewed by hand.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Oak — Specialty Pour-Over Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Ember <span>&</span> Oak</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#contact">Visit</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">≡</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Small-batch · Pour-over · Since 2016</p>
+        <h1>Slow mornings, <em>dark</em> roasted.</h1>
+        <p class="lede">Ember & Oak is a one-room roastery and café pouring single-origin coffee by hand, one cup at a time. No syrups, no rush &mdash; just good beans, brewed with care.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-primary">View the menu</a>
+          <a href="#contact" class="btn btn-ghost">Find us</a>
+        </div>
+        <div class="hero-meta">
+          <div>Today's roast<span>Ethiopia Yirgacheffe</span></div>
+          <div>Open until<span>6:00 PM</span></div>
+          <div>Seats<span>24 + counter</span></div>
+        </div>
+      </div>
+
+      <div class="brew-dial" aria-hidden="true">
+        <svg viewBox="0 0 300 300">
+          <circle cx="150" cy="150" r="118" fill="none" stroke="#3a332c" stroke-width="1"/>
+          <!-- dripper -->
+          <path d="M110 90 L190 90 L165 150 L135 150 Z" fill="none" stroke="#c17f3e" stroke-width="2"/>
+          <path d="M135 150 L150 210" stroke="#c17f3e" stroke-width="2"/>
+          <path d="M165 150 L150 210" stroke="#c17f3e" stroke-width="2"/>
+          <ellipse cx="150" cy="212" rx="34" ry="8" fill="none" stroke="#7d7264" stroke-width="1.4"/>
+          <rect x="128" y="212" width="44" height="42" rx="2" fill="none" stroke="#7d7264" stroke-width="1.4"/>
+          <!-- steam -->
+          <path class="steam-line" d="M130 80 C124 70, 138 62, 132 52" />
+          <path class="steam-line" d="M150 80 C144 70, 158 62, 152 50" />
+          <path class="steam-line" d="M170 80 C164 70, 178 62, 172 52" />
+          <!-- ring ticks -->
+          <g stroke="#7d7264" stroke-width="1">
+            <line x1="150" y1="32" x2="150" y2="44"/>
+            <line x1="150" y1="256" x2="150" y2="268"/>
+            <line x1="32" y1="150" x2="44" y2="150"/>
+            <line x1="256" y1="150" x2="268" y2="150"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">On the bar</p>
+        <h2>This week's menu</h2>
+        <p>Brewed to order. Every ticket lists the origin, process, and roast level &mdash; the way we'd tell you at the counter.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" data-tab="filter" role="tab" aria-selected="true">Filter & Pour-Over</button>
+        <button class="menu-tab" data-tab="espresso" role="tab" aria-selected="false">Espresso</button>
+        <button class="menu-tab" data-tab="seasonal" role="tab" aria-selected="false">Seasonal</button>
+        <button class="menu-tab" data-tab="food" role="tab" aria-selected="false">From the oven</button>
+      </div>
+
+      <div class="menu-panel active" data-panel="filter">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Yirgacheffe V60</h3><span class="ticket-price">₹320</span></div>
+          <p class="ticket-desc">Bergamot, white peach, black tea finish.</p>
+          <div class="ticket-spec"><span>Ethiopia</span><span>Washed</span><span><b>Light</b> roast</span><span>1,900m</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Huila Chemex</h3><span class="ticket-price">₹320</span></div>
+          <p class="ticket-desc">Brown sugar, red apple, clean body.</p>
+          <div class="ticket-spec"><span>Colombia</span><span>Washed</span><span><b>Light</b> roast</span><span>1,700m</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Mandheling Kalita</h3><span class="ticket-price">₹300</span></div>
+          <p class="ticket-desc">Cedar, dark cocoa, low acidity.</p>
+          <div class="ticket-spec"><span>Sumatra</span><span>Wet-hulled</span><span><b>Medium</b> roast</span><span>1,300m</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Cold Brew Concentrate</h3><span class="ticket-price">₹280</span></div>
+          <p class="ticket-desc">18-hour steep, served over ice.</p>
+          <div class="ticket-spec"><span>House blend</span><span>Natural</span><span><b>Medium</b> roast</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="espresso">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Espresso</h3><span class="ticket-price">₹180</span></div>
+          <p class="ticket-desc">Single or double, pulled to order.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Cortado</h3><span class="ticket-price">₹220</span></div>
+          <p class="ticket-desc">Equal parts espresso and warm milk.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Oat Cappuccino</h3><span class="ticket-price">₹260</span></div>
+          <p class="ticket-desc">Steamed oat milk, thick microfoam.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Iced Americano</h3><span class="ticket-price">₹200</span></div>
+          <p class="ticket-desc">Double shot, cold water, big ice.</p>
+          <div class="ticket-spec"><span>House blend</span><span><b>Dark</b> roast</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="seasonal">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Fig & Honey Latte</h3><span class="ticket-price">₹290</span></div>
+          <p class="ticket-desc">House fig syrup, espresso, warm milk.</p>
+          <div class="ticket-spec"><span>Limited</span><span><b>Dark</b> roast base</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Spiced Oat Cascara</h3><span class="ticket-price">₹270</span></div>
+          <p class="ticket-desc">Coffee cherry tea, cinnamon, oat milk.</p>
+          <div class="ticket-spec"><span>Caffeine-light</span></div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="food">
+        <div class="ticket">
+          <div class="ticket-top"><h3>Brown Butter Croissant</h3><span class="ticket-price">₹220</span></div>
+          <p class="ticket-desc">Baked in-house, every morning at 7.</p>
+          <div class="ticket-spec"><span>Vegetarian</span></div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><h3>Olive Oil Cake</h3><span class="ticket-price">₹240</span></div>
+          <p class="ticket-desc">Orange zest, flaky salt.</p>
+          <div class="ticket-spec"><span>Vegetarian</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <svg viewBox="0 0 200 200" fill="none" stroke="#c17f3e" stroke-width="1.6">
+          <circle cx="100" cy="70" r="34" stroke="#8a9a72"/>
+          <path d="M66 70a34 34 0 0 1 68 0" stroke="#c17f3e"/>
+          <path d="M60 130 Q100 90 140 130 L136 170 Q100 190 64 170 Z"/>
+          <path d="M136 140 Q160 140 160 118 Q160 100 140 102" />
+        </svg>
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">Our story</p>
+        <h2>Roasted a few feet from where you're sitting</h2>
+        <p>Ember & Oak started in a converted garage in 2016, when our founder Mara began roasting small batches for neighbors on weekends. Ten years on, we still roast in-house, twice a week, in quantities small enough that nothing sits on a shelf for long.</p>
+        <p>We buy direct from growers wherever we can, cup every new lot before it goes on the menu, and print the full story of each coffee &mdash; farm, process, altitude &mdash; right on the bag and the menu ticket.</p>
+        <div class="about-stats">
+          <div><div class="num">9</div><div class="lbl">Origin farms</div></div>
+          <div><div class="num">2×</div><div class="lbl">Roasted weekly</div></div>
+          <div><div class="num">10 yrs</div><div class="lbl">On this street</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Inside the café</p>
+        <h2>A look around</h2>
+        <p>Line studies from the roastery and the front room, drawn in-house instead of stock photography.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#8a9a72" stroke-width="1.3">
+            <rect x="20" y="20" width="260" height="260" fill="#221d18" stroke="none"/>
+            <circle cx="150" cy="150" r="70" />
+            <circle cx="150" cy="150" r="40" stroke="#c17f3e"/>
+            <path d="M150 80 L150 40 M220 150 L260 150 M150 220 L150 260 M80 150 L40 150" />
+          </svg>
+          <figcaption>Roasting drum, batch no. 214</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#c17f3e" stroke-width="1.3">
+            <rect width="300" height="300" fill="#241f19" stroke="none"/>
+            <path d="M100 100 L200 100 L185 220 L115 220 Z"/>
+            <path d="M115 220 Q150 235 185 220"/>
+          </svg>
+          <figcaption>V60 counter</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#8a9a72" stroke-width="1.3">
+            <rect width="300" height="300" fill="#221d18" stroke="none"/>
+            <path d="M60 150 h180 M90 120 h120 M100 90 h100"/>
+            <circle cx="150" cy="210" r="18" stroke="#c17f3e"/>
+          </svg>
+          <figcaption>Bean wall</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#c17f3e" stroke-width="1.3">
+            <rect width="300" height="300" fill="#241f19" stroke="none"/>
+            <rect x="90" y="60" width="120" height="170" rx="4"/>
+            <line x1="90" y1="100" x2="210" y2="100"/>
+            <path d="M120 140 h60 M120 160 h60 M120 180 h40" stroke="#8a9a72"/>
+          </svg>
+          <figcaption>Tasting notes wall</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" fill="none" stroke="#8a9a72" stroke-width="1.3">
+            <rect width="300" height="300" fill="#221d18" stroke="none"/>
+            <path d="M80 220 Q80 120 150 100 Q220 120 220 220 Z"/>
+            <path d="M100 220 h100" stroke="#c17f3e"/>
+          </svg>
+          <figcaption>Front window light</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 600 300" fill="none" stroke="#c17f3e" stroke-width="1.3">
+            <rect width="600" height="300" fill="#241f19" stroke="none"/>
+            <path d="M60 200 h480" stroke="#4a4038"/>
+            <path d="M100 200 v-60 h60 v60" />
+            <path d="M220 200 v-90 h60 v90" />
+            <path d="M340 200 v-40 h60 v40" />
+            <path d="M460 200 v-70 h60 v70" />
+          </svg>
+          <figcaption>Communal table & counter seating</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section id="hours">
+    <div class="container hours-wrap">
+      <div>
+        <p class="eyebrow">Open daily</p>
+        <h2 style="margin:14px 0 30px;">Opening hours</h2>
+        <div class="hours-list">
+          <div class="hours-row"><span class="day">Monday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span class="time">7:00 AM – 5:00 PM</span></div>
+          <div class="hours-row today"><span class="day">Friday</span><span class="time">7:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">8:00 AM – 6:00 PM</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time">8:00 AM – 3:00 PM</span></div>
+        </div>
+        <p class="hours-note">Kitchen closes 30 minutes before the counter. Last pour-over order taken 20 minutes before close.</p>
+      </div>
+      <div class="hours-side">
+        <p class="eyebrow">Good to know</p>
+        <p style="margin-top:14px;">We roast every Tuesday and Friday morning &mdash; the café fills with the smell of it by 9am. Come early on those days for the freshest bags to take home.</p>
+        <div class="highlight">
+          <strong style="font-family:'Fraunces',serif; font-size:1.05rem;">Holiday hours</strong>
+          <p style="margin:8px 0 0; color:var(--text-dim); font-size:0.9rem;">We close early (2:00 PM) on public holidays. Check our socials the week of, just in case.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">Find us</p>
+        <h2 style="margin:14px 0 24px;">Come say hello</h2>
+        <dl>
+          <dt>Address</dt>
+          <dd>12, East Main Street<br>Near Thanjavur Big Temple<br>Thanjavur, Tamil Nadu 613001</dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+919443123456">+91 94431 23456</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:hello@emberandoak.in">hello@emberandoak.in</a></dd>
+          <dt>Parking</dt>
+          <dd>Two-wheeler & car parking available on East Main Street</dd>
+        </dl>
+
+        <form class="contact-form" onsubmit="return false;">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com">
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Question, catering request, or just say hi"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self:start; border:none; cursor:pointer;">Send message</button>
+        </form>
+      </div>
+
+      <div class="map-frame" aria-hidden="true">
+        <svg viewBox="0 0 400 340" fill="none">
+          <rect width="400" height="340" fill="#221d18"/>
+          <g stroke="#4a4038" stroke-width="1">
+            <line x1="0" y1="80" x2="400" y2="80"/>
+            <line x1="0" y1="180" x2="400" y2="180"/>
+            <line x1="0" y1="260" x2="400" y2="260"/>
+            <line x1="90" y1="0" x2="90" y2="340"/>
+            <line x1="250" y1="0" x2="250" y2="340"/>
+          </g>
+          <path d="M90 180 L250 180" stroke="#7d7264" stroke-width="2"/>
+          <path d="M90 0 L90 340" stroke="#7d7264" stroke-width="2"/>
+          <circle cx="90" cy="180" r="8" fill="#c17f3e"/>
+          <circle cx="90" cy="180" r="16" fill="none" stroke="#c17f3e" stroke-width="1.5"/>
+          <text x="106" y="176" fill="#efe6d8" font-family="JetBrains Mono, monospace" font-size="11">EMBER & OAK</text>
+          <text x="106" y="192" fill="#7d7264" font-family="JetBrains Mono, monospace" font-size="9">THANJAVUR, TN</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Ember <span>&</span> Oak Coffee Roasters — Made with care, brewed by hand.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
